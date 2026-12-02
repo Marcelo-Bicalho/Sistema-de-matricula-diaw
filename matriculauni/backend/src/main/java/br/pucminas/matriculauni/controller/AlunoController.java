@@ -1,0 +1,35 @@
+package br.pucminas.matriculauni.controller;
+
+import br.pucminas.matriculauni.dto.Dtos.UsuarioRequest;
+import br.pucminas.matriculauni.dto.Dtos.UsuarioResponse;
+import br.pucminas.matriculauni.service.UsuarioService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/alunos")
+public class AlunoController {
+
+    private final UsuarioService service;
+
+    public AlunoController(UsuarioService service) { this.service = service; }
+
+    @GetMapping
+    public List<UsuarioResponse> listar() { return service.listarAlunos(); }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public UsuarioResponse criar(@Valid @RequestBody UsuarioRequest r) { return service.criarAluno(r); }
+
+    @PutMapping("/{id}")
+    public UsuarioResponse atualizar(@PathVariable String id, @Valid @RequestBody UsuarioRequest r) {
+        return service.atualizarAluno(id, r);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void remover(@PathVariable String id) { service.removerAluno(id); }
+}
